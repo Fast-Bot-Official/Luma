@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
+<meta name="description" content="Luma — Creative Generation. Turn your imagination into images.">
+<title>Luma — Creative Generation</title>
+<link rel="icon" href="https://res.cloudinary.com/dgdaqwfib/image/upload/v1795869180/file_000000003a648208ba90d54a8f00d492_momams.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c10;--panel:#14161d;--panel2:#1b1e28;--line:#262a37;--text:#f3f4f8;--muted:#8d93a5;--accent:#b7a4ff;--accent2:#8e78ed;--danger:#ff777f;--ok:#7ad8ae;--shadow:0 24px 80px #000a;--ease:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
+.hidden{display:none!important}.muted{color:var(--muted)}.tiny{font-size:12px}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(500px 360px at 20% -5%,#2c2450aa,transparent 70%),radial-gradient(420px 320px at 90% 105%,#1d2a5a66,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(0,-14px,0) scale(1.06)}}
+.app{position:relative;height:100dvh;display:flex;flex-direction:column}
+.topbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) max(14px,calc((100vw - 820px)/2)) 10px;border-bottom:1px solid #ffffff0a;background:#0b0c10b8;backdrop-filter:blur(18px);z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;letter-spacing:-.04em}
+.brand img{width:32px;height:32px;border-radius:10px;object-fit:contain}
+.top-actions{display:flex;align-items:center;gap:8px}
+.pill,.chip-btn{border:1px solid var(--line);background:#ffffff08;border-radius:999px;padding:8px 13px;font-size:12px;transition:background .2s,border-color .2s,transform .2s var(--ease);display:inline-flex;align-items:center;gap:7px}
+.pill:hover,.chip-btn:hover{background:#ffffff12;border-color:#b7a4ff55}.pill:active,.chip-btn:active{transform:scale(.95)}
+.avatar{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-weight:700}
+.user-menu{position:relative}
+.user-menu-panel{position:absolute;right:0;top:44px;width:220px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow);z-index:30;animation:pop .2s var(--ease)}
+.user-menu-panel button{width:100%;margin-top:8px;text-align:left}
+.chat{flex:1;overflow-y:auto;scroll-behavior:smooth;padding:22px 14px 10px}
+.thread{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px;min-height:100%}
+.welcome{margin:auto;text-align:center;padding:30px 0;animation:rise .8s var(--ease) both}
+.orbmark{width:72px;height:72px;margin:0 auto 18px;border-radius:24px;position:relative;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}
+.orbmark:before{content:"";position:absolute;inset:-6px;border-radius:28px;background:conic-gradient(from 0deg,transparent,var(--accent),transparent 40%);filter:blur(10px);opacity:.55;animation:spin 5s linear infinite}
+.orbmark img{position:relative;width:48px;height:48px;border-radius:14px;object-fit:contain}
+.welcome h1{font:800 clamp(28px,6vw,42px)/1.1 Manrope,sans-serif;letter-spacing:-.05em;margin:0 0 10px}
+.welcome p{margin:0 auto 22px;color:var(--muted);font-size:14px;max-width:360px;line-height:1.6}
+.suggest{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.suggest button{border:1px solid var(--line);background:#ffffff06;border-radius:14px;padding:10px 14px;font-size:12.5px;color:#d3d5df;text-align:left;transition:.25s var(--ease);animation:rise .6s var(--ease) both}
+.suggest button:nth-child(2){animation-delay:.08s}.suggest button:nth-child(3){animation-delay:.16s}.suggest button:nth-child(4){animation-delay:.24s}
+.suggest button:hover{transform:translateY(-3px);border-color:#b7a4ff66;background:#b7a4ff12}
+.msg{display:flex;gap:11px;animation:rise .45s var(--ease) both}
+.msg.user{justify-content:flex-end}
+.bubble{max-width:86%;padding:12px 15px;border-radius:18px 18px 4px 18px;background:linear-gradient(135deg,#9b85f5,#7d66e0);color:#120e22;font-weight:500;font-size:14.5px;line-height:1.55;word-break:break-word}
+.bot-av{flex:none;width:30px;height:30px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;margin-top:2px}
+.bot-av img{width:20px;height:20px;border-radius:6px;object-fit:contain}
+.bot-body{flex:1;min-width:0}
+.bot-text{font-size:14px;color:#cfd1dc;line-height:1.6;padding-top:5px}.bot-text.err{color:#ff9ba1}
+.game{width:min(100%,340px);background:var(--panel);border:1px solid #b7a4ff40;border-radius:20px;padding:12px;box-shadow:0 12px 50px #8e78ed1f;position:relative}
+.game-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:10px;color:var(--muted)}
+.game-top .live{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #b7a4ffaa}100%{box-shadow:0 0 0 9px transparent}}
+.score{font:700 13px Manrope;color:var(--accent)}
+.game canvas{display:block;width:100%;aspect-ratio:1/1;border-radius:14px;background:#0d0f15;touch-action:none}
+.game canvas.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,40px);gap:6px;justify-content:center;margin-top:10px}
+.pad button{border:1px solid var(--line);background:var(--panel2);border-radius:12px;transition:transform .12s,background .2s}.pad button:active{transform:scale(.88);background:#b7a4ff25}
+.pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.game-hint{text-align:center;font-size:11px;color:var(--muted);margin-top:9px}
+.image-card{width:min(100%,420px);border:1px solid var(--line);background:var(--panel);border-radius:20px;overflow:hidden;animation:reveal .9s var(--ease) both}
+@keyframes reveal{0%{opacity:0;transform:scale(.86);filter:blur(16px) brightness(1.8)}60%{filter:blur(0) brightness(1.2)}100%{opacity:1;transform:none;filter:none}}
+.image-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#171923;cursor:zoom-in;transition:transform .5s var(--ease)}
+.image-card:hover img{transform:scale(1.03)}.img-wrap{overflow:hidden}
+.image-meta{padding:11px 12px}
+.image-prompt{font-size:12px;line-height:1.45;color:#c9cbd6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.image-actions{display:flex;gap:8px;margin-top:10px}
+.image-actions button{flex:1;font-size:12px;padding:9px;border:1px solid var(--line);background:#ffffff08;border-radius:11px;transition:.2s}.image-actions button:hover{background:#ffffff14}
+.dock{flex:none;padding:8px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0b0c1000,var(--bg) 40%)}
+.composer{max-width:720px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--panel);border:1px solid #ffffff18;border-radius:24px;padding:8px 8px 8px 16px;box-shadow:var(--shadow);transition:border-color .25s,box-shadow .25s}
+.composer:focus-within{border-color:#b7a4ff77;box-shadow:0 0 0 4px #b7a4ff14,var(--shadow)}
+.prompt{flex:1;resize:none;background:transparent;border:0;outline:0;font-size:15px;line-height:1.5;max-height:150px;padding:8px 0}
+.prompt::placeholder{color:#6f7689}
+.send{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:linear-gradient(135deg,#c4b5fd,#8e78ed);color:#171322;display:grid;place-items:center;transition:transform .2s var(--ease),filter .2s}
+.send:hover{transform:scale(1.08) rotate(-6deg)}.send:active{transform:scale(.92)}.send.stop{background:#ff777f25;color:#ff9ba1;border:1px solid #ff777f66}
+.foot{text-align:center;font-size:11px;color:#6f7689;margin-top:8px}.foot b{color:var(--ok);font-weight:500}
+.scrim{position:fixed;inset:0;background:#050509aa;backdrop-filter:blur(4px);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.library{position:fixed;top:0;right:0;bottom:0;width:min(100%,560px);z-index:50;background:#0f1117;border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(104%);transition:transform .5s var(--ease);box-shadow:var(--shadow)}
+.library.open{transform:none}
+.lib-head{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid var(--line)}
+.lib-head h2{margin:0;font:800 20px Manrope;letter-spacing:-.04em}
+.close-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#ffffff08;font-size:18px;transition:transform .3s var(--ease)}.close-x:hover{transform:rotate(90deg)}
+.lib-body{flex:1;overflow-y:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gallery .image-card{width:100%;animation-delay:calc(var(--i,0)*45ms);border-radius:16px}
+.empty{grid-column:1/-1;border:1px dashed #ffffff22;border-radius:18px;padding:40px 18px;text-align:center;color:var(--muted)}
+.modal-backdrop{position:fixed;inset:0;z-index:70;background:#050509cc;backdrop-filter:blur(12px);display:grid;place-items:center;padding:18px;animation:fade .2s}
+.modal{width:min(100%,430px);max-height:90vh;overflow:auto;background:#151720;border:1px solid #ffffff1a;border-radius:22px;padding:23px;box-shadow:var(--shadow);animation:pop .3s var(--ease)}
+.modal h2{font:800 24px Manrope;margin:0 0 7px;letter-spacing:-.05em}.modal p{font-size:13px;line-height:1.6;color:var(--muted)}
+.field{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0e1017;outline:0;margin:7px 0}.field:focus{border-color:#b7a4ff88}
+.primary,.secondary{width:100%;margin-top:9px;border-radius:13px;padding:12px 16px;font-weight:700;transition:transform .2s var(--ease),filter .2s}
+.primary{border:0;background:linear-gradient(120deg,#c4b5fd,#947cf3);color:#171322}.primary:hover{filter:brightness(1.08)}.secondary{border:1px solid var(--line);background:#ffffff08;font-weight:500}
+.primary:active,.secondary:active{transform:scale(.97)}
+.modal-close{float:right;border:0;background:transparent;color:var(--muted);font-size:22px}
+.error{color:#ff969d;font-size:12px;min-height:16px;margin-top:7px}.success{color:var(--ok);font-size:12px}
+.policy{max-height:42vh;overflow:auto;background:#0e1017;border:1px solid var(--line);padding:14px;border-radius:12px;font-size:12px;line-height:1.7;color:#c5c8d2}
+.checkrow{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.5;margin:14px 0}.checkrow input{accent-color:#a895ff;margin-top:2px}
+.startup{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}.startup.done{opacity:0;visibility:hidden}
+.startup-content{text-align:center;animation:rise .7s both}.startup img{width:80px;height:80px;object-fit:contain;border-radius:22px;animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.startup h1{font:800 32px Manrope;letter-spacing:-2px;margin:14px 0 0}.startup p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.startup-line{width:100px;height:2px;background:#292637;margin:20px auto;overflow:hidden;border-radius:9px}.startup-line:after{content:"";display:block;height:100%;width:40%;background:var(--accent);animation:load 1.1s ease-in-out infinite}
+.toast{position:fixed;z-index:90;bottom:96px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#242631;border:1px solid #ffffff20;border-radius:12px;padding:12px 16px;font-size:12.5px;box-shadow:var(--shadow);transition:.3s var(--ease);max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}
+.lightbox{position:fixed;inset:0;background:#050509ee;z-index:80;display:grid;place-items:center;padding:20px;animation:fade .2s}
+.lightbox img{max-width:95vw;max-height:84vh;object-fit:contain;border-radius:14px;animation:pop .3s var(--ease)}
+.lightbox .close-x{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(6px)}}@keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.pill.lib-label span{display:none}.brand span{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="startup" id="startup"><div class="startup-content"><img src="https://res.cloudinary.com/dgdaqwfib/image/upload/v1795869180/file_000000003a648208ba90d54a8f00d492_momams.png" alt="Luma logo"><h1>Luma</h1><p>By Fluxionary</p><div class="startup-line"></div></div></div>
+<div class="glow"></div>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><img src="https://res.cloudinary.com/dgdaqwfib/image/upload/v1795869180/file_000000003a648208ba90d54a8f00d492_momams.png" alt=""><span>Luma</span></div>
+  <div class="top-actions">
+    <span class="pill" id="quotaPill">… left</span>
+    <button class="pill lib-label" id="libraryButton" aria-label="Open library"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-5L5 21"/></svg><span>Library</span></button>
+    <button class="pill" id="authButton">Sign in</button>
+    <div class="user-menu hidden" id="userMenu"><button class="avatar" id="avatarButton" aria-label="Account menu">L</button><div class="user-menu-panel hidden" id="userMenuPanel"><div id="accountEmail" class="tiny muted"></div><button class="secondary" id="signOutButton">Sign out</button></div></div>
+  </div>
+</header>
+<main class="chat" id="chat"><div class="thread" id="thread">
+  <section class="welcome" id="welcome"><div class="orbmark"><img src="https://res.cloudinary.com/dgdaqwfib/image/upload/v1795869180/file_000000003a648208ba90d54a8f00d492_momams.png" alt=""></div><h1>What shall we create?</h1><p>Describe an image and Luma will paint it. Play snake while you wait.</p>
+  <div class="suggest" id="suggest"><button>A glass greenhouse floating above the clouds at golden hour</button><button>Neon-lit rainy street in Tokyo, cinematic</button><button>A tiny astronaut fox exploring a mushroom forest</button><button>Minimal poster of mountains at dawn</button></div></section>
+</div></main>
+<footer class="dock"><div class="composer"><textarea id="prompt" class="prompt" rows="1" maxlength="1800" placeholder="Describe the image you want…" aria-label="Describe the image you want to create"></textarea><button class="send" id="generateButton" aria-label="Generate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div><div class="foot"><b id="quotaText">Connecting…</b> · Luma by Fluxionary</div></footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="library" id="library" aria-label="Image library" aria-hidden="true"><div class="lib-head"><div><h2>Library</h2><div class="tiny muted" id="libraryCount">0 images</div></div><button class="close-x" id="closeLibrary" aria-label="Close library">✕</button></div><div class="lib-body"><div class="gallery" id="gallery"></div></div></aside>
+<div class="modal-backdrop hidden" id="authModal"><div class="modal"><button class="modal-close" data-close="authModal" aria-label="Close">×</button><h2 id="authTitle">Welcome to Luma</h2><p id="authDescription">Sign in to keep your creations together.</p><div><input class="field" id="emailInput" type="email" autocomplete="email" placeholder="Email address"><input class="field" id="passwordInput" type="password" autocomplete="current-password" placeholder="Password"></div><button class="primary" id="emailAuthButton">Sign in with email</button><button class="secondary" id="googleButton">Continue with Google</button><button class="secondary" id="toggleAuthButton">Create an account</button><div class="error" id="authError"></div><p class="tiny">By continuing, you agree to review Luma's privacy notice before using an account.</p></div></div>
+<div class="modal-backdrop hidden" id="verifyModal"><div class="modal"><h2>Verify your email</h2><p>We've sent a verification link to <strong id="verifyEmail"></strong>. Verify your address, then return here.</p><button class="primary" id="refreshVerifyButton">I've verified my email</button><button class="secondary" id="resendButton">Resend verification email</button><button class="secondary" id="verifyLogoutButton">Log out</button><div class="error" id="verifyError"></div><div class="success" id="verifyInfo"></div></div></div>
+<div class="modal-backdrop hidden" id="privacyModal"><div class="modal"><h2>Your privacy matters.</h2><p>Before continuing, please review how Luma handles your information.</p><div class="policy"><strong>What Luma stores</strong><br>Your account identifier, email/provider information, generation quota counters, privacy-policy acceptance record, and metadata for images you choose to save. Generated image files are stored with Cloudinary.<br><br><strong>How it is used</strong><br>Your account data is used to authenticate you, enforce usage limits, display your personal image library, and operate the service. Prompts are sent to the configured image-generation provider to create images.<br><br><strong>Security</strong><br>Database access is restricted to the backend. Firebase authentication tokens are used to authenticate requests. Never share your account credentials.<br><br><strong>Your choices</strong><br>You can sign out at any time. You can request deletion of saved images through the library controls. Account deletion and complete data deletion must be handled through the service operator until self-service deletion is added.<br><br><strong>Changes</strong><br>This notice may change as Luma develops. The policy version is recorded when you accept.</div><label class="checkrow"><input type="checkbox" id="privacyCheck"><span>I have read and agree to this privacy notice.</span></label><button class="primary" id="privacyContinue" disabled>Continue to Luma</button><div class="error" id="privacyError"></div></div></div>
+<div class="lightbox hidden" id="lightbox"><button class="close-x" id="closeLightbox" aria-label="Close">✕</button><img id="lightboxImage" alt="Generated artwork"></div>
+<div class="toast" id="toast"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInAnonymously, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC4t80eSZgN80HiwGxoIk1_WjFHn5ct53s",
+  authDomain: "lumagenerative.firebaseapp.com",
+  projectId: "lumagenerative",
+  storageBucket: "lumagenerative.firebasestorage.app",
+  messagingSenderId: "399462714579",
+  appId: "1:399462714579:web:f5e0e517e3b044ef941826"
+};
+const API_BASE = "https://luma-backend.quickksupport.workers.dev";
+const POLICY_VERSION = "2026-11-28-v1";
+const LOGO = "https://res.cloudinary.com/dgdaqwfib/image/upload/v1795869180/file_000000003a648208ba90d54a8f00d492_momams.png";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+let currentUser = null, quota = {limit:2,used:0,remaining:2}, generationController = null, isGenerating = false, isSignup = false, resendTimer = null, libraryItems = [], activeGame = null;
+
+const api = async (path, options={}) => {
+  const user = auth.currentUser;
+  const token = user ? await user.getIdToken() : null;
+  const headers = new Headers(options.headers || {});
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+  if (options.body && !(options.body instanceof FormData)) headers.set("Content-Type","application/json");
+  const response = await fetch(`${API_BASE}${path}`, {...options,headers});
+  const data = await response.json().catch(()=>({error:"Unexpected server response"}));
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+  return data;
+};
+let toastT;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2800)}
+const show=id=>$(id).classList.remove("hidden"), hide=id=>$(id).classList.add("hidden"), setError=(id,m)=>$(id).textContent=m||"";
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const scrollDown=()=>requestAnimationFrame(()=>$("chat").scrollTo({top:$("chat").scrollHeight,behavior:"smooth"}));
+
+/* ---------- Prompt box ---------- */
+const promptEl=$("prompt");
+function grow(){promptEl.style.height="auto";promptEl.style.height=Math.min(promptEl.scrollHeight,150)+"px"}
+promptEl.addEventListener("input",grow);
+promptEl.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();onSend()}});
+$("suggest").querySelectorAll("button").forEach(b=>b.onclick=()=>{promptEl.value=b.textContent;grow();promptEl.focus()});
+
+/* ---------- Quota ---------- */
+function updateQuota(q){quota=q;$("quotaPill").textContent=`${q.remaining} / ${q.limit} left`;$("quotaText").textContent=currentUser?.isAnonymous?`${q.remaining} of ${q.limit} free daily generations left`:`${q.remaining} of ${q.limit} daily generations left`}
+
+/* ---------- Image cards & library ---------- */
+function renderImageCard(item){
+  const card=el("article","image-card"),wrap=el("div","img-wrap"),img=new Image();
+  img.src=item.url;img.alt=item.prompt||"Luma generated image";img.onclick=()=>{$("lightboxImage").src=item.url;show("lightbox")};wrap.append(img);
+  const meta=el("div","image-meta"),p=el("div","image-prompt");p.textContent=item.prompt||"Generated with Luma";
+  const actions=el("div","image-actions"),dl=el("button",null,"Download");
+  dl.onclick=async()=>{try{const r=await fetch(item.url),b=await r.blob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="luma-creation.jpg";a.click();URL.revokeObjectURL(u)}catch{window.open(item.url,"_blank","noopener")}};
+  actions.append(dl);
+  if(!currentUser?.isAnonymous&&item.id){const del=el("button",null,"Delete");del.onclick=async()=>{if(!confirm("Delete this image from your Luma library?"))return;try{await api("/api/library/delete",{method:"POST",body:JSON.stringify({id:item.id})});libraryItems=libraryItems.filter(x=>x.id!==item.id);renderLibrary();toast("Removed from your library")}catch(e){toast(e.message)}};actions.append(del)}
+  meta.append(p,actions);card.append(wrap,meta);return card;
+}
+function renderLibrary(){
+  const g=$("gallery");g.replaceChildren();$("libraryCount").textContent=`${libraryItems.length} ${libraryItems.length===1?"image":"images"}`;
+  if(!libraryItems.length){g.append(el("div","empty","<strong>Nothing here yet</strong><p class='tiny'>Images you generate will be saved here.</p>"));return}
+  libraryItems.forEach((it,i)=>{const c=renderImageCard(it);c.style.setProperty("--i",i);g.append(c)});
+}
+function setLibrary(open){$("library").classList.toggle("open",open);$("scrim").classList.toggle("on",open);$("library").setAttribute("aria-hidden",!open);$("libraryButton").setAttribute("aria-label",open?"Close library":"Open library")}
+$("libraryButton").onclick=()=>setLibrary(!$("library").classList.contains("open"));
+$("closeLibrary").onclick=()=>setLibrary(false);$("scrim").onclick=()=>setLibrary(false);
+
+/* ---------- Snake game ---------- */
+function snakeGame(host){
+  const N=15,speed=130,ACC="#b7a4ff";
+  host.innerHTML='<div class="game"><div class="game-top"><span class="live"><i class="pulse"></i>Creating your image</span><span>Score <b class="score">0</b></span></div><canvas></canvas><div class="pad"><button class="u" aria-label="Up">▲</button><button class="l" aria-label="Left">◀</button><button class="d" aria-label="Down">▼</button><button class="r" aria-label="Right">▶</button></div><div class="game-hint">Play while you wait · swipe, arrow keys or buttons</div></div>';
+  const cv=host.querySelector("canvas"),ctx=cv.getContext("2d"),scoreEl=host.querySelector(".score");
+  const dpr=Math.min(window.devicePixelRatio||1,2);let size=0,cell=0;
+  const fit=()=>{size=Math.round(cv.getBoundingClientRect().width*dpr)||600;cv.width=cv.height=size;cell=size/N};fit();
+  let s,dir,nd,food,score,state="play",parts=[],raf,last=0,acc=0,dieT=0,onDone,stopped=false;
+  const rnd=n=>Math.floor(Math.random()*n);
+  const place=()=>{do{food={x:rnd(N),y:rnd(N)}}while(s.some(p=>p.x===food.x&&p.y===food.y))};
+  const reset=()=>{s=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];dir=nd={x:1,y:0};score=0;scoreEl.textContent=0;place();state="play"};reset();
+  const burst=(x,y,n,col)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1+Math.random()*3.2;parts.push({x:(x+.5)*cell,y:(y+.5)*cell,vx:Math.cos(a)*v*dpr,vy:Math.sin(a)*v*dpr,l:1,c:col})}};
+  const turn=(x,y)=>{if(state!=="play")return;if(x===-dir.x&&y===-dir.y)return;nd={x,y}};
+  const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+  const onKey=e=>{const k=keys[e.key];if(k&&!e.target.closest?.("input,textarea")){e.preventDefault();turn(...k)}};
+  window.addEventListener("keydown",onKey);
+  host.querySelector(".u").onclick=()=>turn(0,-1);host.querySelector(".d").onclick=()=>turn(0,1);host.querySelector(".l").onclick=()=>turn(-1,0);host.querySelector(".r").onclick=()=>turn(1,0);
+  let px=null,py=null;
+  cv.addEventListener("pointerdown",e=>{px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener("pointermove",e=>{if(px===null)return;const dx=e.clientX-px,dy=e.clientY-py;if(Math.hypot(dx,dy)>16){Math.abs(dx)>Math.abs(dy)?turn(Math.sign(dx),0):turn(0,Math.sign(dy));px=e.clientX;py=e.clientY}});
+  cv.addEventListener("pointerup",()=>px=null);cv.addEventListener("pointercancel",()=>px=null);
+  const step=()=>{
+    dir=nd;const h={x:(s[0].x+dir.x+N)%N,y:(s[0].y+dir.y+N)%N};
+    if(s.some(p=>p.x===h.x&&p.y===h.y)){state="crash";s.forEach(p=>burst(p.x,p.y,1,"#ff777f"));cv.classList.remove("shake");void cv.offsetWidth;cv.classList.add("shake");setTimeout(()=>{if(state==="crash")reset()},600);return}
+    s.unshift(h);
+    if(h.x===food.x&&h.y===food.y){score++;scoreEl.textContent=score;burst(food.x,food.y,14,ACC);place()}else s.pop();
+  };
+  const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)};
+  const draw=t=>{
+    ctx.clearRect(0,0,size,size);
+    ctx.fillStyle="#ffffff0b";for(let i=0;i<N;i++)for(let j=0;j<N;j++){ctx.beginPath();ctx.arc((i+.5)*cell,(j+.5)*cell,cell*.045,0,6.28);ctx.fill()}
+    if(state!=="dying"||s.length){const pu=1+Math.sin(t/180)*.12;ctx.fillStyle="#ffd37a";ctx.shadowColor="#ffd37a";ctx.shadowBlur=cell*.6;ctx.beginPath();ctx.arc((food.x+.5)*cell,(food.y+.5)*cell,cell*.26*pu,0,6.28);ctx.fill();ctx.shadowBlur=0}
+    const crash=state==="crash";
+    s.forEach((p,i)=>{const f=1-i/(s.length+4),pad=cell*(.07+(1-f)*.07);ctx.fillStyle=crash?"#ff777f":`hsl(255 ${70+f*20}% ${52+f*24}%)`;if(i===0){ctx.shadowColor=ACC;ctx.shadowBlur=cell*.5}rr(p.x*cell+pad,p.y*cell+pad,cell-pad*2,cell-pad*2,cell*.32);ctx.fill();ctx.shadowBlur=0});
+    if(s.length&&state!=="dying"){const h=s[0],cx=(h.x+.5)*cell,cy=(h.y+.5)*cell,px2=-dir.y,py2=dir.x;ctx.fillStyle=crash?"#fff":"#14102a";[-1,1].forEach(k=>{ctx.beginPath();ctx.arc(cx+dir.x*cell*.15+px2*k*cell*.17,cy+dir.y*cell*.15+py2*k*cell*.17,cell*.07,0,6.28);ctx.fill()})}
+    parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06*dpr;p.l-=.022;ctx.globalAlpha=Math.max(p.l,0);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,cell*.1*p.l+1,0,6.28);ctx.fill()});ctx.globalAlpha=1;
+  };
+  const frame=t=>{
+    if(stopped)return;if(!last)last=t;
+    if(state==="play"){acc+=t-last;while(acc>=speed){step();acc-=speed;if(state!=="play")break}}
+    else if(state==="dying"){dieT+=t-last;while(dieT>=55&&s.length){dieT-=55;const p=s.shift();burst(p.x,p.y,6,"#ff777f");burst(p.x,p.y,3,ACC)}
+      if(!s.length){if(!dieT||dieT>0){dieT=-450}} if(!s.length&&dieT<0){dieT+=t-last;if(dieT>=0){stopped=true;cleanup();onDone&&onDone();return}}}
+    last=t;draw(t);raf=requestAnimationFrame(frame);
+  };
+  raf=requestAnimationFrame(frame);
+  const cleanup=()=>{window.removeEventListener("keydown",onKey);cancelAnimationFrame(raf)};
+  return{
+    die(){return new Promise(res=>{onDone=res;state="dying";dieT=0;host.querySelector(".live").innerHTML='<i class="pulse" style="background:#ff777f"></i>Finishing up';host.querySelector(".pad").style.opacity=".25"})},
+    destroy(){stopped=true;cleanup()}
+  };
+}
+
+/* ---------- Chat flow ---------- */
+function addUser(text){const m=el("div","msg user"),b=el("div","bubble");b.textContent=text;m.append(b);$("thread").append(m);scrollDown()}
+function addBot(){const m=el("div","msg"),av=el("div","bot-av",`<img src="${LOGO}" alt="">`),body=el("div","bot-body");m.append(av,body);$("thread").append(m);scrollDown();return body}
+function setBusy(v){isGenerating=v;promptEl.disabled=v;const b=$("generateButton");b.classList.toggle("stop",v);b.setAttribute("aria-label",v?"Stop":"Generate");b.innerHTML=v?'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'}
+async function ensureAnonymous(){if(!auth.currentUser)await signInAnonymously(auth)}
+
+async function onSend(){
+  if(isGenerating){generationController?.abort();return}
+  const prompt=promptEl.value.trim();if(!prompt){toast("Describe an image first.");return}
+  try{
+    await ensureAnonymous();const me=await api("/api/me");
+    if(me.needsPrivacy){show("privacyModal");return}
+    updateQuota(me.quota);if(me.quota.remaining<=0){toast("You've used today's generations. Come back tomorrow.");return}
+  }catch(e){if(e.message==="EMAIL_NOT_VERIFIED")show("verifyModal");else toast(e.message);return}
+  $("welcome")?.remove();addUser(prompt);promptEl.value="";grow();
+  const body=addBot();activeGame=snakeGame(body);setBusy(true);generationController=new AbortController();scrollDown();
+  const game=activeGame;
+  try{
+    const result=await api("/api/generate",{method:"POST",signal:generationController.signal,body:JSON.stringify({prompt})});
+    await game.die();
+    body.replaceChildren(el("div","bot-text","Here’s your image."),renderImageCard(result.image));
+    body.firstChild.style.marginBottom="10px";
+    updateQuota(result.quota);libraryItems.unshift(result.image);renderLibrary();scrollDown();
+  }catch(e){
+    game.destroy();
+    if(e.name==="AbortError")body.replaceChildren(el("div","bot-text","Stopped. If the server finished, the image may still count toward your limit."));
+    else if(e.message==="EMAIL_NOT_VERIFIED"){body.replaceChildren(el("div","bot-text err","Verify your email to keep generating."));show("verifyModal")}
+    else body.replaceChildren(el("div","bot-text err",String(e.message).replace(/</g,"&lt;")));
+  }finally{generationController=null;activeGame=null;setBusy(false);promptEl.focus()}
+}
+$("generateButton").onclick=onSend;
+
+/* ---------- Auth & state ---------- */
+async function refreshState(){if(!auth.currentUser)return;try{const me=await api("/api/me");updateQuota(me.quota);if(me.needsPrivacy){show("privacyModal");return}if(me.library)libraryItems=me.library;renderLibrary()}catch(e){if(e.message==="EMAIL_NOT_VERIFIED")show("verifyModal");else toast(e.message)}}
+function startResendCooldown(sec=20){$("resendButton").disabled=true;let left=sec;$("resendButton").textContent=`Resend in ${left}s`;clearInterval(resendTimer);resendTimer=setInterval(()=>{left--;$("resendButton").textContent=left>0?`Resend in ${left}s`:"Resend verification email";if(left<=0){clearInterval(resendTimer);$("resendButton").disabled=false}},1000)}
+async function sendVerification(){const u=auth.currentUser;if(!u)return;await sendEmailVerification(u);startResendCooldown();setError("verifyInfo","Verification email sent. Check your inbox and spam folder.")}
+async function showAccountFlow(user){
+  if(!user)return;
+  if(user.isAnonymous){hide("verifyModal");hide("privacyModal");hide("authModal");await refreshState();return}
+  await user.reload();
+  if(user.email&&!user.emailVerified&&!user.providerData.some(p=>p.providerId==="google.com")){$("verifyEmail").textContent=user.email;show("verifyModal");hide("authModal");hide("privacyModal");return}
+  hide("verifyModal");
+  try{const me=await api("/api/me");if(me.needsPrivacy)show("privacyModal");else{hide("privacyModal");await refreshState()}}catch(e){if(e.message==="EMAIL_NOT_VERIFIED")show("verifyModal");else toast(e.message)}
+}
+let firstSessionReady=false;
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  $("authButton").classList.toggle("hidden",!!user&&!user.isAnonymous);
+  $("userMenu").classList.toggle("hidden",!user||user.isAnonymous);
+  $("accountEmail").textContent=user?.email||"Anonymous session";
+  $("avatarButton").textContent=(user?.email||"L").charAt(0).toUpperCase();
+  if(!user){libraryItems=[];renderLibrary();try{await ensureAnonymous()}catch(e){toast("Could not start an anonymous session: "+e.message)}return}
+  try{await showAccountFlow(user)}finally{if(!firstSessionReady){firstSessionReady=true;setTimeout(()=>$("startup").classList.add("done"),250)}}
+});
+renderLibrary();
+$("authButton").onclick=()=>{setError("authError","");show("authModal")};
+$("toggleAuthButton").onclick=()=>{isSignup=!isSignup;$("authTitle").textContent=isSignup?"Create your Luma account":"Welcome to Luma";$("authDescription").textContent=isSignup?"Save your creations and get 10 daily generations.":"Sign in to keep your creations together.";$("emailAuthButton").textContent=isSignup?"Create account":"Sign in with email";$("toggleAuthButton").textContent=isSignup?"I already have an account":"Create an account";$("passwordInput").autocomplete=isSignup?"new-password":"current-password";setError("authError","")};
+$("emailAuthButton").onclick=async()=>{setError("authError","");const email=$("emailInput").value.trim(),password=$("passwordInput").value;if(!email||!password){setError("authError","Enter your email and password.");return}
+  try{const r=isSignup?await createUserWithEmailAndPassword(auth,email,password):await signInWithEmailAndPassword(auth,email,password);
+    if(isSignup){await sendEmailVerification(r.user);startResendCooldown();$("verifyEmail").textContent=email;show("verifyModal");hide("authModal")}else{hide("authModal");await showAccountFlow(r.user)}}
+  catch(e){setError("authError",e.message.replace("Firebase: ",""))}};
+$("googleButton").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());hide("authModal")}catch(e){setError("authError",e.message.replace("Firebase: ",""))}};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>hide(b.dataset.close));
+$("resendButton").onclick=async()=>{try{await sendVerification()}catch(e){setError("verifyError",e.message)}};
+$("refreshVerifyButton").onclick=async()=>{try{await auth.currentUser.reload();if(auth.currentUser.emailVerified){hide("verifyModal");await showAccountFlow(auth.currentUser)}else setError("verifyError","Your email is not verified yet. Open the link in your inbox first.")}catch(e){setError("verifyError",e.message)}};
+$("verifyLogoutButton").onclick=async()=>{await signOut(auth);hide("verifyModal");toast("Signed out")};
+$("privacyCheck").onchange=()=>{$("privacyContinue").disabled=!$("privacyCheck").checked};
+$("privacyContinue").onclick=async()=>{try{await api("/api/privacy/accept",{method:"POST",body:JSON.stringify({version:POLICY_VERSION})});hide("privacyModal");await refreshState();toast("Welcome to Luma")}catch(e){setError("privacyError",e.message)}};
+$("avatarButton").onclick=()=>$("userMenuPanel").classList.toggle("hidden");
+$("signOutButton").onclick=async()=>{await signOut(auth);hide("userMenuPanel");toast("Signed out")};
+$("closeLightbox").onclick=()=>hide("lightbox");$("lightbox").onclick=e=>{if(e.target===$("lightbox"))hide("lightbox")};
+window.addEventListener("keydown",e=>{if(e.key==="Escape"){hide("lightbox");hide("authModal");setLibrary(false)}});
+setTimeout(()=>{if(!firstSessionReady)$("startup").classList.add("done")},9000);
+</script>
+</body>
+</html>
